@@ -1,0 +1,169 @@
+{
+  "repository": "https://github.com/willmiao/ComfyUI-Lora-Manager",
+  "generated_at": "2026-11-29T13:07:43.972649+00:00",
+  "total_dismissed": 156,
+  "by_reason": {
+    "below-min-severity": 49,
+    "sql-identifier-fp": 39,
+    "by-design": 31,
+    "not-reachable": 21,
+    "confirmed-real": 8,
+    "credited-defense": 5,
+    "domain-noun-collision": 3
+  },
+  "records": [
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "javascript.lang.security.audit.unsafe-formatstring.unsafe-formatstring",
+      "count": 47,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "vue-i18n: vue-i18n: HTML injection via unescaped named interpolation parameters",
+      "count": 2,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "curation",
+      "reason_code": "sql-identifier-fp",
+      "tool": "semgrep",
+      "rule": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+      "count": 24,
+      "detail": "sqlite3 statements whose f-string carries only table, column or index names or a WHERE clause built from fixed fragments; every value is bound through params. 3 hits are in a maintainer skill script under .agents/.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "sql-identifier-fp",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+      "count": 15,
+      "detail": "Same statements as the raw-query family (second rule on the same lines); identifiers and placeholder lists only, values bound.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "javascript.lang.security.detect-insecure-websocket.detect-insecure-websocket",
+      "count": 18,
+      "detail": "WebSocket scheme follows the page: 'wss://' when window.location.protocol is https, 'ws://' otherwise, to the same host.",
+      "verdict": "by-design"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "count": 13,
+      "detail": "Actions pinned by tag rather than commit SHA in test, publish and supporters workflows; supply-chain hardening, not a vulnerability.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "trivy",
+      "rule": "vue-widgets npm advisories (vue-i18n, @intlify/*, @vue/server-renderer, nanoid, postcss, source-map-js)",
+      "count": 12,
+      "detail": "All in vue-widgets/package-lock.json. postcss, nanoid and source-map-js come in through the Vite/SFC build toolchain; vue-i18n is declared but never imported, and the shipped bundle web/comfyui/vue-widgets/lora-manager-widgets.js contains no vue-i18n, intlify, srcdoc or server-renderer code.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "javascript.lang.security.audit.prototype-pollution.prototype-pollution-loop.prototype-pollution-loop",
+      "count": 6,
+      "detail": "Nested-object walks keyed by the app's own locale keys and by folder names from the local library tree; no remote party chooses the keys.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "credited-defense",
+      "tool": "semgrep",
+      "rule": "python.flask.security.xss.audit.direct-use-of-jinja2.direct-use-of-jinja2",
+      "count": 4,
+      "detail": "Each jinja2 Environment is created with autoescape=True; the two |safe uses render constant JSON.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "count": 2,
+      "detail": "Regexes built from the local user's own autocomplete input and usage-stat keys, escaped before compilation; a client-side self-DoS at most.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "domain-noun-collision",
+      "tool": "gitleaks",
+      "rule": "generic-api-key",
+      "count": 1,
+      "detail": "refs/danbooru_e621_merged.csv is a tag-alias dataset; the hit is an alias string, not a credential.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "domain-noun-collision",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+      "count": 1,
+      "detail": "The log line names a key setting and prints the exception, never the key value.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "domain-noun-collision",
+      "tool": "semgrep",
+      "rule": "python.lang.security.dangerous-globals-use.dangerous-globals-use",
+      "count": 1,
+      "detail": "locals().get('file_path') used only to fill an error log line; no dynamic lookup from input.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+      "count": 1,
+      "detail": "scripts/benchmark_example_images.py, a maintainer benchmark script outside the shipped node.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "confirmed-real",
+      "tool": "semgrep",
+      "rule": "withheld-private-reports",
+      "count": 2,
+      "detail": "Tool hits that fall inside the privately reported class. Detail withheld until a fix ships.",
+      "verdict": "real"
+    },
+    {
+      "source": "curation",
+      "reason_code": "credited-defense",
+      "tool": "semgrep",
+      "rule": "withheld-private-reports",
+      "count": 1,
+      "detail": "Tool hit next to the privately reported class, where the code is correct. Detail withheld until a fix ships.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "confirmed-real",
+      "tool": "manual-review",
+      "rule": "withheld-private-reports",
+      "count": 6,
+      "detail": "Hand review; no tool rule covers them. Six first-party findings (1 High proposed, 5 Medium) in one private report to the maintainer's published email address, staged 2026-11-29 (GitHub private vulnerability reporting is disabled). Detail withheld until a fix ships.",
+      "verdict": "real"
+    }
+  ]
+}
