@@ -1,0 +1,632 @@
+{
+  "repository": "C:\\Users\\Elfrost\\AppData\\Local\\Temp\\ai-patchlab-clone-5uwodo_j\\repo",
+  "generated_at": "2026-11-30T13:08:36.757530+00:00",
+  "total_dismissed": 1323,
+  "by_reason": {
+    "test-or-fixture-path": 840,
+    "not-reachable": 133,
+    "dependency-currency": 120,
+    "sql-identifier-fp": 78,
+    "domain-noun-collision": 56,
+    "below-min-severity": 47,
+    "by-design": 32,
+    "mitigated-in-app": 9,
+    "credited-defense": 5,
+    "ignore-pattern": 2,
+    "confirmed-real": 1
+  },
+  "records": [
+    {
+      "source": "scanner",
+      "reason_code": "ignore-pattern",
+      "tool": "semgrep",
+      "rule": "python.django.security.injection.tainted-url-host.tainted-url-host",
+      "count": 1,
+      "verdict": "",
+      "detail": "Suppressed by an ignore pattern."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "ignore-pattern",
+      "tool": "semgrep",
+      "rule": "python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text",
+      "count": 1,
+      "verdict": "",
+      "detail": "Suppressed by an ignore pattern."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "No HEALTHCHECK defined",
+      "count": 13,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "package_managers.pnpm.pnpm-block-exotic-sub-dependencies.pnpm-block-exotic-sub-dependencies",
+      "count": 5,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age",
+      "count": 5,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "package_managers.pnpm.pnpm-trust-policy.pnpm-trust-policy",
+      "count": 5,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "package_managers.uv.uv-missing-dependency-cooldown.uv-missing-dependency-cooldown",
+      "count": 3,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "javascript.audit.detect-replaceall-sanitization.detect-replaceall-sanitization",
+      "count": 2,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "filelock: filelock: Denial of Service via Windows opportunistic lock on lock markers",
+      "count": 2,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "filelock: filelock: Denial of service via pre-created SQLite side files",
+      "count": 2,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "package_managers.dependabot.dependabot-missing-cooldown.dependabot-missing-cooldown",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "package_managers.npm.npm-missing-minimum-release-age.npm-missing-minimum-release-age",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "authlib: Authlib: Transport security bypass via improper URL validation",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "fast-uri: fast-uri: Cross-site scripting via unescaped colon in relative URI paths",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "fast-uri: fast-uri: Path traversal via improper relative URI normalization",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "filelock: filelock: Information disclosure via symbolic link following in SoftFileLock",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "hono: hono: Cross-site scripting via improper tag sanitization in CSS helper",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "undici: Undici: Response truncation and connection termination",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "undici: undici: HTTP response splitting via retry interceptor",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "undici: undici: Integrity failure due to caching of unsafe HTTP method responses",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "curation",
+      "reason_code": "test-or-fixture-path",
+      "tool": "trivy",
+      "rule": "evaluation and e2e lockfiles",
+      "count": 21,
+      "detail": "Evaluation and e2e harness lockfiles, not the shipped package.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "trivy",
+      "rule": "frontend and website build lockfiles",
+      "count": 23,
+      "detail": "Build toolchain (rollup, svgo, braces, micromatch; next for the docs site); the shipped artifact is a static bundle.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "dependency-currency",
+      "tool": "trivy",
+      "rule": "integration plugin lockfiles (openclaw, dify)",
+      "count": 58,
+      "detail": "Agent-host plugins pinning older MCP SDK, hono, undici and fast-uri releases; bumping the lockfile is the fix.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "trivy",
+      "rule": "authlib 1.7.2 (uv.lock)",
+      "count": 8,
+      "detail": "Used only as an outbound OAuth2 client for model providers; the JWS/JWT verification paths named in the advisories are not called.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "dependency-currency",
+      "tool": "trivy",
+      "rule": "pillow 12.3.0 (uv.lock)",
+      "count": 43,
+      "detail": "Reachable only through the opt-in knowledge-base plugin, which decodes uploaded images; Image.open is called without formats=, so decoders beyond PNG/JPEG/WebP are reachable by Scope contributors when that plugin is loaded.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "python.lang.security.use-defused-xml-parse.use-defused-xml-parse",
+      "count": 5,
+      "detail": "xml.etree (no external entities) on local pytest JUnit reports and Windows Task Scheduler XML the tool writes itself.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "count": 1,
+      "detail": "release-verify.yml interpolates inputs.release_tag, but the workflow is workflow_call/workflow_dispatch only, so inputs come from maintainers.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "dockerfile.security.last-user-is-root.last-user-is-root",
+      "count": 1,
+      "detail": "CI package-cache image, not the server image.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "javascript.lang.security.detect-child-process.detect-child-process",
+      "count": 3,
+      "detail": "Build and code-generation scripts spawning fixed tools.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "python.lang.compatibility.python36.python36-compatibility-Popen2",
+      "count": 2,
+      "detail": "Python 3.6 compatibility rule; the project requires Python >= 3.11.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "sql-identifier-fp",
+      "tool": "semgrep",
+      "rule": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+      "count": 18,
+      "detail": "Raw statements whose f-string carries only constant table names or PRAGMA integers from config; values bound.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "javascript.lang.security.audit.spawn-shell-true.spawn-shell-true",
+      "count": 2,
+      "detail": "dsh plugin build script runs the literal command tsdown with shell:true (Windows .cmd shim); no variable input.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "javascript.express.security.audit.remote-property-injection.remote-property-injection",
+      "count": 1,
+      "detail": "pi agent-host plugin writes fixed header names; the conversation id is regex-checked first.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "sql-identifier-fp",
+      "tool": "semgrep",
+      "rule": "python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text",
+      "count": 52,
+      "detail": "SQLAlchemy text() built from fixed SQL fragments and table names; every value is a named bind parameter (spot-checked atomic_memory_alias.py and atomic_memory_index.py).",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "credited-defense",
+      "tool": "semgrep",
+      "rule": "trailofbits.python.tarfile-extractall-traversal.tarfile-extractall-traversal",
+      "count": 2,
+      "detail": "Both calls pass filter=\"data\" and extract trusted build artifacts in release scripts.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "sql-identifier-fp",
+      "tool": "semgrep",
+      "rule": "python.django.security.injection.tainted-sql-string.tainted-sql-string",
+      "count": 1,
+      "detail": "atomic_memory_index.py:1338 assembles a CASE from fixed probe fragments with named parameters.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "python.lang.compatibility.python36.python36-compatibility-Popen1",
+      "count": 1,
+      "detail": "Python 3.6 compatibility rule; the project requires Python >= 3.11.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "python.lang.compatibility.python37.python37-compatibility-importlib2",
+      "count": 2,
+      "detail": "Python 3.7 compatibility rule; the project requires Python >= 3.11.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "domain-noun-collision",
+      "tool": "gitleaks",
+      "rule": "generic-api-key",
+      "count": 56,
+      "detail": "SHA-256 digests in desktop/VALIDATION.md (51), idempotency keys in docs examples, and a minified UI bundle.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "test-or-fixture-path",
+      "tool": "gitleaks",
+      "rule": "generic-api-key / jwt / private-key / stripe-access-token",
+      "count": 797,
+      "detail": "Recorded e2e transcripts (770 hits in e2e/integration-guidance/results), test fixtures (a local test CA, prompt-privacy redaction fixtures), and the LoCoMo evaluation dataset.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "dependency-currency",
+      "tool": "trivy",
+      "rule": "dnspython (uv.lock)",
+      "count": 2,
+      "detail": "Server lockfile behind the fixed version; no first-party call into the affected API was found.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "dependency-currency",
+      "tool": "trivy",
+      "rule": "filelock (uv.lock)",
+      "count": 7,
+      "detail": "Server lockfile behind the fixed version; no first-party call into the affected API was found.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "dependency-currency",
+      "tool": "trivy",
+      "rule": "joserfc (uv.lock)",
+      "count": 2,
+      "detail": "Server lockfile behind the fixed version; no first-party call into the affected API was found.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "dependency-currency",
+      "tool": "trivy",
+      "rule": "mcp (uv.lock)",
+      "count": 5,
+      "detail": "Server lockfile behind the fixed version; no first-party call into the affected API was found.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "trivy",
+      "rule": "Image user should not be 'root'",
+      "count": 2,
+      "detail": "CI cache and observability helper images, not the server image.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "test-or-fixture-path",
+      "tool": "trivy",
+      "rule": "Image user should not be 'root'",
+      "count": 11,
+      "detail": "e2e harness task images.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "count": 6,
+      "detail": "Actions pinned by tag, not commit SHA: supply-chain hardening.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "javascript.express.security.audit.xss.mustache.explicit-unescape.template-explicit-unescape",
+      "count": 67,
+      "detail": "All 67 hits are in one Rust code-generation Mustache template (desktop/scripts/openapi-generator); no HTML is produced.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+      "count": 10,
+      "detail": "CLI, release and CI scripts with fixed PyPI/GitHub origins, or hooks pointed at the configured server; no URL from a request or ingested content.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "test-or-fixture-path",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.insecure-file-permissions.insecure-file-permissions",
+      "count": 5,
+      "detail": "Evaluation harness files under evaluation/.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "test-or-fixture-path",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+      "count": 4,
+      "detail": "Evaluation harness logging under evaluation/.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "test-or-fixture-path",
+      "tool": "semgrep",
+      "rule": "generic.unicode.security.bidi.contains-bidirectional-characters",
+      "count": 2,
+      "detail": "Multilingual evaluation dataset text.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "count": 1,
+      "detail": "Regex from the server OpenAPI schema pattern in the dsh client validator.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.exec-detected.exec-detected",
+      "count": 1,
+      "detail": "Benchmark script under scripts/, not shipped.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "javascript.playwright.security.audit.playwright-goto-injection.playwright-goto-injection",
+      "count": 23,
+      "detail": "Maintainer screenshot and docs scripts under scripts/, not shipped in the package; URLs come from the operator.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.non-literal-import.non-literal-import",
+      "count": 1,
+      "detail": "import_module over a fixed table of pinned tree-sitter grammar modules.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "sql-identifier-fp",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+      "count": 7,
+      "detail": "Same statements seen by a second rule: identifier-only f-strings, bound values.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "count": 1,
+      "detail": "RFC 2307 {SHA} htpasswd format for nginx over a 256-bit random secret, usedforsecurity=False.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "python.lang.security.dangerous-globals-use.dangerous-globals-use",
+      "count": 1,
+      "detail": "Lazy module __getattr__ that only binds names from __all__.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "credited-defense",
+      "tool": "semgrep",
+      "rule": "python.flask.security.xss.audit.explicit-unescape-with-markup.explicit-unescape-with-markup",
+      "count": 1,
+      "detail": "markdown.py renders with raw HTML off and a link-scheme allowlist (http, https, mailto) before Markup().",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "credited-defense",
+      "tool": "semgrep",
+      "rule": "python.flask.security.xss.audit.direct-use-of-jinja2.direct-use-of-jinja2",
+      "count": 1,
+      "detail": "Environment uses select_autoescape() and every template is .html.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "credited-defense",
+      "tool": "semgrep",
+      "rule": "javascript.browser.security.insufficient-postmessage-origin-validation.insufficient-postmessage-origin-validation",
+      "count": 1,
+      "detail": "plugin-client.js checks source === window.parent, and framing is limited by frame-ancestors 'self'.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "javascript.browser.security.wildcard-postmessage-configuration.wildcard-postmessage-configuration",
+      "count": 2,
+      "detail": "The plugin page is a sandboxed opaque-origin frame, so '*' is required; both sides check event.source and the host page enforces the declared routes.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "mitigated-in-app",
+      "tool": "semgrep",
+      "rule": "python.django.security.django-no-csrf-token.django-no-csrf-token",
+      "count": 9,
+      "detail": "Jinja dashboard forms, not Django; the dashboard session cookie is HttpOnly and SameSite=Strict.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "javascript.lang.security.audit.incomplete-sanitization.incomplete-sanitization",
+      "count": 1,
+      "detail": "Documentation website build code.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "dependency-currency",
+      "tool": "trivy",
+      "rule": "desktop Cargo.lock (glib, tauri)",
+      "count": 2,
+      "detail": "Preview desktop app; the Tauri origin-confusion advisory needs a remote-origin capability, which the app does not grant.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "dependency-currency",
+      "tool": "trivy",
+      "rule": "wcmatch (uv.lock)",
+      "count": 1,
+      "detail": "Server lockfile behind the fixed version; no first-party call into the affected API was found.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "confirmed-real",
+      "tool": "manual-review",
+      "rule": "withheld-private-reports",
+      "count": 1,
+      "detail": "Hand review, run against the published release; no tool rule covers it. One first-party finding in a private report to the vendor security address named in the organisation SECURITY.md, staged 2026-11-30 (GitHub private vulnerability reporting is disabled). Detail withheld until a fix ships.",
+      "verdict": "real"
+    }
+  ]
+}
