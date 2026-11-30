@@ -17,6 +17,11 @@ next day in [#373](https://github.com/eugeniughelbur/obsidian-second-brain/pull/
 background agent, check that your copy of `hooks/obsidian-bg-agent.sh` passes `--tools`, or leave
 the agent off until the next release.
 
+**Update 2026-11-30:** the maintainer replied on 2026-11-29, confirmed both findings and agreed to
+this full write-up. I re-checked both fixes on `main` (`8c74eaeb`) today by reading the code and
+running the new error helper (see the timeline). No tagged release has shipped since `v0.20.0`
+(2026-10-25), so the fix is still on `main` only.
+
 ## Summary
 
 | Severity | Count |
@@ -156,8 +161,12 @@ layer that silently did nothing. Defence in depth only counts the layers that ru
 - Link routing runs `uv run` with an argument list, not a shell, and the env file is created with
   mode `0600`.
 
-Then the response: one day from the email to a merged fix, covering both findings and the
-scheduled-run example in `SKILL.md` that the report had flagged as hardening, each with a test.
+Then the response, which is the other thing to credit. The maintainer, Eugeniu Ghelbur, took one
+day from the email to a merged fix. It covered both findings and the scheduled-run example in
+`SKILL.md` that the report had flagged as hardening, each with a test. The `youtube.py` fix goes
+further than the report asked: `_api_error_summary` prints the HTTP status and reason, and when an
+error carries no status it redacts `key=`-style parameters from the message instead of printing it
+raw. On 2026-11-29 the maintainer replied, confirmed both findings and agreed to this write-up.
 
 ## Notes on the tool
 
@@ -184,6 +193,14 @@ scheduled-run example in `SKILL.md` that the report had flagged as hardening, ea
   a test for each
 - 2026-11-08 — this page published. The fix was checked by reading the merged code; the
   differential was not re-run. It is not yet in a tagged release (latest `v0.20.0`, 2026-10-25)
+- 2026-11-29 — the maintainer replied, confirmed both findings and agreed to a full write-up
+- 2026-11-30 — both fixes re-checked on `main` at `8c74eaeb`. `hooks/obsidian-bg-agent.sh` passes
+  `--tools "Read,Write,Edit,Glob,Grep"` (plus `--strict-mcp-config`, and keeps `--allowedTools` as a
+  harmless pre-approval). Both `youtube.py` error handlers go through `_api_error_summary`. I ran
+  that helper against a fake `HttpError` carrying `key=<fake key>`: with an HTTP status it printed
+  `HTTP 403 Forbidden`, without one it printed the message with `key=REDACTED`, and the key did not
+  appear either way. The two-arm differential on the hook was not re-run. This page was updated
+  with the maintainer's reply and this check; the findings themselves are unchanged
 
 ## Reproduce
 
