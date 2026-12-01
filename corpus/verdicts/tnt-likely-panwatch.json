@@ -1,0 +1,206 @@
+{
+  "repository": "C:\\Users\\Elfrost\\AppData\\Local\\Temp\\ai-patchlab-clone-iwlhh_q6\\repo",
+  "generated_at": "2026-12-01T13:07:40.787047+00:00",
+  "total_dismissed": 82,
+  "by_reason": {
+    "by-design": 32,
+    "not-reachable": 23,
+    "sql-identifier-fp": 14,
+    "dependency-currency": 5,
+    "below-min-severity": 4,
+    "domain-noun-collision": 2,
+    "mitigated-in-app": 1,
+    "confirmed-real": 1
+  },
+  "records": [
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "package_managers.pnpm.pnpm-block-exotic-sub-dependencies.pnpm-block-exotic-sub-dependencies",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "package_managers.pnpm.pnpm-missing-minimum-release-age.pnpm-minimum-release-age",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "semgrep",
+      "rule": "package_managers.pnpm.pnpm-trust-policy.pnpm-trust-policy",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "scanner",
+      "reason_code": "below-min-severity",
+      "tool": "trivy",
+      "rule": "postcss-selector-parser: Postcss: Denial of Service via uncontrolled recursion in AST Serialization",
+      "count": 1,
+      "verdict": "",
+      "detail": "Below the --min-severity floor (medium)."
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag",
+      "count": 28,
+      "detail": "Third-party actions pinned by tag, not commit SHA, across the CI, release and anti-spam workflows.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "sql-identifier-fp",
+      "tool": "semgrep",
+      "rule": "python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text",
+      "count": 12,
+      "detail": "text() statements in database.py and migrations.py built from hard-coded table and column names; no request value reaches them.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "sql-identifier-fp",
+      "tool": "semgrep",
+      "rule": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+      "count": 1,
+      "detail": "PRAGMA busy_timeout interpolating the constant SQLITE_BUSY_TIMEOUT_MS.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "sql-identifier-fp",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+      "count": 1,
+      "detail": "Same PRAGMA line as the raw-query hit.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "trivy",
+      "rule": "frontend build toolchain (picomatch, postcss, postcss-selector-parser, nanoid, source-map-js)",
+      "count": 13,
+      "detail": "Vite/PostCSS build-time packages in frontend/pnpm-lock.yaml; the shipped artifact is a static bundle.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "dependency-currency",
+      "tool": "trivy",
+      "rule": "react-router (frontend/pnpm-lock.yaml)",
+      "count": 5,
+      "detail": "Runtime router in the frontend, behind fixed releases; the open-redirect advisories need attacker-controlled navigation targets, which the app's routes do not take. Bumping the lockfile is the fix.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "trivy",
+      "rule": "Image user should not be 'root'",
+      "count": 1,
+      "detail": "No USER in the Dockerfile, so the server runs as root. Kept as a hardening note in the private report.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "domain-noun-collision",
+      "tool": "gitleaks",
+      "rule": "generic-api-key",
+      "count": 1,
+      "detail": "token = uuid4().hex, a delivery lease token in alert_delivery.py, not a credential.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "domain-noun-collision",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.logging.logger-credential-leak.python-logger-credential-disclosure",
+      "count": 1,
+      "detail": "Logs a task id while flushing LLM answer tokens; no secret is printed.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "yaml.github-actions.security.run-shell-injection.run-shell-injection",
+      "count": 1,
+      "detail": "release.yml interpolates workflow_dispatch inputs and the tag name; both need write access to the repository.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.non-literal-import.non-literal-import",
+      "count": 4,
+      "detail": "Three import_module calls over constant tradingagents.* tuples, one in the docker smoke-test script.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "python.lang.security.audit.insecure-transport.urllib.insecure-urlopen.insecure-urlopen",
+      "count": 4,
+      "detail": "scripts/docker_smoke.py polling the local container (2 insecure-urlopen + 2 dynamic-urllib-use-detected hits on the same lines).",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "not-reachable",
+      "tool": "semgrep",
+      "rule": "javascript.lang.security.audit.detect-non-literal-regexp.detect-non-literal-regexp",
+      "count": 1,
+      "detail": "PR-policy CI script building a regex from repository config.",
+      "verdict": "not-applicable"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "count": 2,
+      "detail": "A vendor API request signature the vendor defines, and a notification dedupe key; neither is a security hash.",
+      "verdict": "false-positive"
+    },
+    {
+      "source": "curation",
+      "reason_code": "mitigated-in-app",
+      "tool": "semgrep",
+      "rule": "python.fastapi.security.wildcard-cors.wildcard-cors",
+      "count": 1,
+      "detail": "allow_origins * with credentials, but the API authenticates with a Bearer token from localStorage and sets no cookies, so a cross-site page cannot ride a session. Noted as context in the private report.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "by-design",
+      "tool": "semgrep",
+      "rule": "html.security.audit.missing-integrity.missing-integrity",
+      "count": 1,
+      "detail": "Charting library loaded from a public CDN with no version and no SRI; kept as a hardening note in the private report.",
+      "verdict": "hardening"
+    },
+    {
+      "source": "curation",
+      "reason_code": "confirmed-real",
+      "tool": "manual-review",
+      "rule": "withheld-private-reports",
+      "count": 1,
+      "detail": "Hand review, reproduced on a local copy of the shipped code with controls; no tool rule covers it. One private report (one main finding plus smaller items) to the address named in the repository SECURITY.md, staged 2026-12-01 (GitHub private vulnerability reporting is disabled). Detail withheld until a fix ships.",
+      "verdict": "real"
+    }
+  ]
+}
