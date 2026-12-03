@@ -1,0 +1,71 @@
+diff --git a/run-daily.ps1 b/run-daily.ps1
+index 7065d6a..075c8db 100644
+--- a/run-daily.ps1
++++ b/run-daily.ps1
+@@ -6,5 +6,5 @@
+ # Notification contract (2026-11-30): every run ends with exactly ONE desktop toast whose first
+ # line is the verdict: "Rien a faire" (normal toast) or "Action requise : ..." (stays on screen).
+-# "Action requise" is also sent once (single attempt, 45 s cap) to the Directeur-EzWeb bot in Orca.
++# "Action requise" is also sent once (single attempt, 45 s cap) as a handoff to PatchLab-Securite in Orca.
+ # Action requise = .daily-paused, claude.exe or repo missing, .daily-questions.md present, or any
+ # failed run (non-zero exit that is not a Claude usage limit). A usage limit is "Rien a faire".
+@@ -82,5 +82,5 @@ function Get-ToastXml([hashtable]$V) {
+         $lines = @($V.Headline)
+         if ($V.Detail) { $lines += $V.Detail }
+-        if ($V.Kind -eq 'Action') { $lines += 'Voir Directeur-EzWeb dans Orca.' }
++        if ($V.Kind -eq 'Action') { $lines += 'Voir PatchLab-Securite dans Orca.' }
+         $toast = $xml.CreateElement('toast')
+         if ($V.Kind -eq 'Action') { $toast.SetAttribute('scenario', 'reminder') } else { $toast.SetAttribute('duration', 'short') }
+@@ -106,8 +106,8 @@ function Get-ToastXml([hashtable]$V) {
+             $head = [System.Security.SecurityElement]::Escape((Short ($V.Headline -replace '[^\x20-\x7E]', '?') 160))
+             $attr = if ($isAction) { "scenario='reminder'" } else { "duration='short'" }
+-            $more = if ($isAction) { '<text>Voir Directeur-EzWeb dans Orca.</text>' } else { '' }
++            $more = if ($isAction) { '<text>Voir PatchLab-Securite dans Orca.</text>' } else { '' }
+             $fallback.LoadXml("<toast $attr><visual><binding template='ToastGeneric'><text>$head</text>$more</binding></visual></toast>")
+         } catch {
+-            $static = if ($isAction) { 'Action requise : voir Directeur-EzWeb dans Orca' } else { 'Rien a faire' }
++            $static = if ($isAction) { 'Action requise : voir PatchLab-Securite dans Orca' } else { 'Rien a faire' }
+             $fallback.LoadXml("<toast><visual><binding template='ToastGeneric'><text>$static</text></binding></visual></toast>")
+         }
+@@ -126,7 +126,7 @@ function Show-Toast([hashtable]$V) {
+ }
+ 
+-# Status message for the director bot. A Scheduled Task has no Orca terminal, so --from names
++# Handoff to wake the security bot. A Scheduled Task has no Orca terminal, so --from names
+ # this runner (proved from a hidden Scheduled Task on 2026-11-30). Never fatal, one attempt.
+-function Send-OrcaStatus([hashtable]$V) {
++function Send-OrcaHandoff([hashtable]$V) {
+     try {
+         $subject = $SubjectPrefix + 'ai-patchlab daily: action requise'
+@@ -134,4 +134,7 @@ function Send-OrcaStatus([hashtable]$V) {
+         [void]$b.AppendLine("# $subject")
+         [void]$b.AppendLine('')
++        [void]$b.AppendLine('Review this daily alert in Orca and tell the owner what needs attention.')
++        [void]$b.AppendLine('Leave pipeline operations and disclosure decisions to the owner.')
++        [void]$b.AppendLine('')
+         [void]$b.AppendLine("- Date: $today")
+         [void]$b.AppendLine("- Verdict: $($V.Headline)")
+@@ -152,7 +155,7 @@ function Send-OrcaStatus([hashtable]$V) {
+         $orca = Join-Path $env:LOCALAPPDATA 'Programs\orca\resources\bin\orca.exe'
+         if (-not (Test-Path $orca)) { $c = Get-Command orca.exe -ErrorAction SilentlyContinue; $orca = if ($c) { $c.Source } else { $null } }
+-        if (-not $orca) { Write-Log 'daily: orca CLI not found - status message not sent'; return }
++        if (-not $orca) { Write-Log 'daily: orca CLI not found - handoff not sent'; return }
+ 
+-        $argLine = 'orchestration send --to bot:Directeur-EzWeb --from ai-patchlab-daily-runner --type status --subject "' + $subject + '" --body-file "' + $bodyFile + '" --json'
++        $argLine = 'orchestration send --environment local --to bot:PatchLab-Securite --from ai-patchlab-daily-runner --type handoff --subject "' + $subject + '" --body-file "' + $bodyFile + '" --json'
+         if ($DryRun) {
+             Write-Log "daily: [dry-run] would run: $orca $argLine"
+@@ -167,5 +170,5 @@ function Send-OrcaStatus([hashtable]$V) {
+             if (-not $p.WaitForExit(45000)) { try { $p.Kill() } catch { }; Write-Log 'daily: orca send timed out after 45s - not sent' }
+             elseif ($p.ExitCode -ne 0) { Write-Log ("daily: orca send failed (exit $($p.ExitCode)): " + (Short ((Get-Content -Raw $so) + ' ' + (Get-Content -Raw $se)) 300)) }
+-            else { Write-Log ('daily: orca status sent: ' + (Short (Get-Content -Raw $so) 200)) }
++            else { Write-Log ('daily: orca handoff sent: ' + (Short (Get-Content -Raw $so) 200)) }
+         } finally { Remove-Item $so, $se -Force -ErrorAction SilentlyContinue }
+     } catch { Write-Log "daily: orca send failed: $($_.Exception.Message)" }
+@@ -180,5 +183,5 @@ function Complete-Run([hashtable]$F, [int]$ExitCode) {
+     Write-Log "daily: verdict = $($v.Headline) | $($v.Detail)"
+     Show-Toast $v
+-    if ($v.Kind -eq 'Action') { Send-OrcaStatus $v }
++    if ($v.Kind -eq 'Action') { Send-OrcaHandoff $v }
+     foreach ($pattern in 'daily_*.log', 'orca_status_*.md') {
+         Get-ChildItem $LogDir -Filter $pattern | Sort-Object LastWriteTime -Descending | Select-Object -Skip 30 | Remove-Item -Force -ErrorAction SilentlyContinue
