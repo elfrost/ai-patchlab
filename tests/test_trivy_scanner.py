@@ -49,7 +49,7 @@ def test_trivy_runner_uses_filesystem_json_report_command(tmp_path: Path, monkey
         return SimpleNamespace(returncode=0, stdout="", stderr="")
 
     monkeypatch.setattr(trivy_runner, "find_trivy_executable", lambda: "C:\\tools\\trivy.exe")
-    monkeypatch.setattr(trivy_runner.subprocess, "run", fake_run)
+    monkeypatch.setattr(trivy_runner, "run_scanner_process", fake_run)
 
     result = run_trivy(repo_path=repo_path, raw_report_path=raw_report_path)
 
@@ -69,12 +69,6 @@ def test_trivy_runner_uses_filesystem_json_report_command(tmp_path: Path, monkey
         str(repo_path),
     ]
     assert captured["kwargs"] == {
-        "capture_output": True,
-        "text": True,
-        "encoding": "utf-8",
-        "errors": "replace",
-        "shell": False,
-        "check": False,
         "timeout": trivy_runner.DEFAULT_TIMEOUT_SECONDS,
     }
 
@@ -88,7 +82,7 @@ def test_trivy_runner_writes_empty_report_when_process_fails(tmp_path: Path, mon
         raise OSError("trivy failed to start")
 
     monkeypatch.setattr(trivy_runner, "find_trivy_executable", lambda: "trivy")
-    monkeypatch.setattr(trivy_runner.subprocess, "run", fake_run)
+    monkeypatch.setattr(trivy_runner, "run_scanner_process", fake_run)
 
     result = run_trivy(repo_path=repo_path, raw_report_path=raw_report_path)
 
@@ -107,7 +101,7 @@ def test_trivy_runner_writes_empty_report_when_output_missing(tmp_path: Path, mo
         return SimpleNamespace(returncode=0, stdout="", stderr="")
 
     monkeypatch.setattr(trivy_runner, "find_trivy_executable", lambda: "trivy")
-    monkeypatch.setattr(trivy_runner.subprocess, "run", fake_run)
+    monkeypatch.setattr(trivy_runner, "run_scanner_process", fake_run)
 
     result = run_trivy(repo_path=repo_path, raw_report_path=raw_report_path)
 
@@ -335,6 +329,7 @@ def test_trivy_keeps_file_paths_for_fixture_filtering(
         ),
         ("", "infra/live.tf", "aws_eks_cluster.main", "infra/live.tf"),
         ("dockerfile", ".", "Dockerfile.dev", "Dockerfile.dev"),
+        ("dockerfile", ".", "app.Containerfile", "app.Containerfile"),
         ("kubernetes", "deploy", "deploy/pod.yaml", "deploy/pod.yaml"),
         ("kubernetes", "deploy/service.yaml", "Service.default.app", "deploy/service.yaml"),
         (

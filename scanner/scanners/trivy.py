@@ -278,7 +278,8 @@ def _is_path_like_resource(resource: str) -> bool:
         or "\\" in resource
         or name in {"dockerfile", "containerfile"}
         or name.startswith(("dockerfile.", "containerfile."))
-        or path.suffix.lower() in {".dockerfile", ".json", ".template", ".tpl", ".yaml", ".yml"}
+        or path.suffix.lower()
+        in {".containerfile", ".dockerfile", ".json", ".template", ".tpl", ".yaml", ".yml"}
     )
 
 

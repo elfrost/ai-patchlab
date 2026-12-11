@@ -87,7 +87,7 @@
 - [x] Keep Trivy's Terraform `Target` file in `Finding.file` (2026/12/11). Path filters now match Terraform findings under `tests/fixtures/`, and other formats retain valid resource or target paths.
 - [ ] Stop Trivy's Terraform scan from fetching and reporting remote modules: on patrickchugh/terravision (2026-11-19) 21 findings came from third-party modules the test fixtures reference by Git URL or registry name, which a local-first scan should not download
 - [ ] Report lockfile and open-floor dependency sets as separate rows naming the install path, rather than one merged verdict
-- [x] Bound Semgrep, Trivy, and Gitleaks subprocesses to 300 seconds each (2026/12/11). Reports identify timed-out tools in the coverage block and the remaining tools still run.
+- [x] Bound Semgrep, Trivy, and Gitleaks process trees to 300 seconds each (2026/12/11). Reports identify timed-out tools in the coverage block and the remaining tools still run.
 - [ ] Exempt meta findings from `--ignore-file` suppression as well as `--min-severity`
 - [x] Coverage manifest: `reports/coverage.json` + a `## Scan Coverage` block rendered before the findings, so "never ran" cannot render as "found nothing" (2026/09/18) - ADR-015; published posts carry it via `docs/templates/scan-post.md`
 - [x] Enforce the dismissal schema where rows are actually written, and commit the corpus (2026/09/22) - ADR-017; `run_verdict_check.py --check` gates `/daily` Phase 4, `corpus/verdicts/` is versioned

@@ -138,6 +138,8 @@ def test_scan_reports_timeout_and_continues(
         raw_path.write_text(json.dumps(empty_reports.get(tool, [])), encoding="utf-8")
         return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
 
+    for tool in empty_reports:
+        monkeypatch.setattr(f"scanner.tools.{tool}_runner.run_scanner_process", fake_run)
     monkeypatch.setattr(subprocess, "run", fake_run)
 
     report_paths = run_scan(repo_path, reports_dir, min_severity="medium")

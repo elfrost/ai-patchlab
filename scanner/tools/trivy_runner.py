@@ -7,6 +7,8 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
+from scanner.tools.process_tree import run_scanner_process
+
 DEFAULT_TIMEOUT_SECONDS = 300
 
 
@@ -56,14 +58,8 @@ def run_trivy(
         str(repo_path),
     ]
     try:
-        completed = subprocess.run(
+        completed = run_scanner_process(
             command,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            shell=False,
-            check=False,
             timeout=timeout_seconds,
         )
     except subprocess.TimeoutExpired as exc:

@@ -100,7 +100,7 @@ def test_gitleaks_runner_uses_json_report_command(tmp_path: Path, monkeypatch) -
     monkeypatch.setattr(
         gitleaks_runner, "find_gitleaks_executable", lambda: "C:\\tools\\gitleaks.exe"
     )
-    monkeypatch.setattr(gitleaks_runner.subprocess, "run", fake_run)
+    monkeypatch.setattr(gitleaks_runner, "run_scanner_process", fake_run)
 
     result = run_gitleaks(repo_path=repo_path, raw_report_path=raw_report_path)
 
@@ -118,12 +118,6 @@ def test_gitleaks_runner_uses_json_report_command(tmp_path: Path, monkeypatch) -
         "--no-git",
     ]
     assert captured["kwargs"] == {
-        "capture_output": True,
-        "text": True,
-        "encoding": "utf-8",
-        "errors": "replace",
-        "shell": False,
-        "check": False,
         "timeout": gitleaks_runner.DEFAULT_TIMEOUT_SECONDS,
     }
 

@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from os import PathLike
 from pathlib import Path
 
+from scanner.tools.process_tree import run_scanner_process
+
 DEFAULT_TIMEOUT_SECONDS = 300
 
 PIP_USER_SEMGREP_PATH = (
@@ -58,14 +60,8 @@ def run_semgrep(
         str(repo_path),
     ]
     try:
-        completed = subprocess.run(
+        completed = run_scanner_process(
             command,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            shell=False,
-            check=False,
             env=_build_semgrep_env(executable),
             timeout=timeout_seconds,
         )
