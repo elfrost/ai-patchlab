@@ -57,6 +57,9 @@ The scanner creates the `reports/` directory when missing and writes:
 - `reports/raw/ai-review.json` only when AI review is enabled and the configured
   local command is executed
 
+For the Windows scheduled launcher's Orca alert routing and fixture tests,
+see [Daily alert routing on Windows](ops/README.md).
+
 ## Current Scanner Foundation
 
 The v0.1 foundation includes:
