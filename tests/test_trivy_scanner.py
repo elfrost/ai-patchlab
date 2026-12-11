@@ -4,6 +4,10 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+import pytest
+
+from scanner.ignore import apply_ignore
+from scanner.paths import rebase_finding_paths
 from scanner.scanners.trivy import scan_trivy
 from scanner.tools import trivy_runner
 from scanner.tools.trivy_runner import TrivyResult, find_trivy_executable, run_trivy
@@ -69,7 +73,9 @@ def test_trivy_runner_uses_filesystem_json_report_command(tmp_path: Path, monkey
         "text": True,
         "encoding": "utf-8",
         "errors": "replace",
+        "shell": False,
         "check": False,
+        "timeout": trivy_runner.DEFAULT_TIMEOUT_SECONDS,
     }
 
 
@@ -306,3 +312,62 @@ def test_trivy_misconfiguration_maps_to_normalized_schema(tmp_path: Path, monkey
     assert finding.line == 12
     assert finding.recommendation == "Add a USER instruction with a non-root user."
     assert finding.confidence == "medium"
+
+
+def test_trivy_keeps_file_paths_for_fixture_filtering(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo_path = tmp_path / "repo"
+    reports_dir = tmp_path / "reports"
+    raw_report_path = reports_dir / "raw" / "trivy.json"
+    cases = [
+        (
+            "terraform",
+            str(repo_path / "tests/fixtures/main.tf"),
+            'module.cluster.aws_eks_cluster.main["region/private"]',
+            "tests/fixtures/main.tf",
+        ),
+        (
+            "terraformplan",
+            "tests/fixtures/plan.json",
+            "aws_eks_cluster.main",
+            "tests/fixtures/plan.json",
+        ),
+        ("", "infra/live.tf", "aws_eks_cluster.main", "infra/live.tf"),
+        ("dockerfile", ".", "Dockerfile.dev", "Dockerfile.dev"),
+        ("kubernetes", "deploy", "deploy/pod.yaml", "deploy/pod.yaml"),
+        ("kubernetes", "deploy/service.yaml", "Service.default.app", "deploy/service.yaml"),
+        (
+            "cloudformation",
+            "deploy/stack.yaml",
+            "deploy/stack.yaml:8-10",
+            "deploy/stack.yaml",
+        ),
+    ]
+    results = []
+    for scan_type, target, resource, expected_file in cases:
+        file = repo_path / expected_file
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.touch()
+        results.append(
+            {
+                "Target": target,
+                "Type": scan_type,
+                "Misconfigurations": [
+                    {"ID": "TEST-001", "CauseMetadata": {"Resource": resource, "StartLine": 8}}
+                ],
+            }
+        )
+    raw_report_path.parent.mkdir(parents=True)
+    raw_report_path.write_text(json.dumps({"Results": results}), encoding="utf-8")
+    monkeypatch.setattr(
+        "scanner.scanners.trivy.run_trivy",
+        lambda repo_path, raw_report_path: TrivyResult(True, raw_report_path, returncode=0),
+    )
+
+    findings = rebase_finding_paths(scan_trivy(repo_path, reports_dir), repo_path)
+
+    assert [finding.file for finding in findings] == [case[3] for case in cases]
+    assert {finding.line for finding in findings} == {8}
+    kept = apply_ignore(findings, ["tests/fixtures/"])
+    assert [finding.file for finding in kept] == [case[3] for case in cases[2:]]

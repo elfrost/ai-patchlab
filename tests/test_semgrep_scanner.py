@@ -171,7 +171,9 @@ def test_semgrep_runner_uses_json_report_command(tmp_path: Path, monkeypatch) ->
         "text": True,
         "encoding": "utf-8",
         "errors": "replace",
+        "shell": False,
         "check": False,
+        "timeout": semgrep_runner.DEFAULT_TIMEOUT_SECONDS,
         "env": captured["kwargs"]["env"],
     }
     assert captured["kwargs"] == expected_kwargs

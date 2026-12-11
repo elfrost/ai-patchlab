@@ -43,7 +43,11 @@ def scan_gitleaks(repo_path: Path, reports_dir: Path) -> list[Finding]:
                 id="gitleaks-scan-error",
                 tool="gitleaks",
                 severity="info",
-                title="Gitleaks scan did not complete successfully",
+                title=(
+                    "Gitleaks scan timed out"
+                    if result.returncode == 124
+                    else "Gitleaks scan did not complete successfully"
+                ),
                 description=_format_scan_error(result.stderr or result.stdout),
                 file=str(repo_path),
                 line=None,

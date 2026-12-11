@@ -215,6 +215,7 @@ export AI_PATCHLAB_AI_REVIEW_COMMAND=/path/to/ai-review-wrapper
 - Never silently suppress errors
 - Use custom exception classes for domain-specific failures
 - Scanner runners catch `OSError` and `subprocess.TimeoutExpired`, write a safe empty raw JSON, and return a structured `*Result` instead of propagating
+- Semgrep, Gitleaks, Trivy, and pip-audit default to 300 seconds per subprocess. A timeout returns code 124 and produces a scan error in coverage.
 
 ## Testing
 - Use pytest for all tests (`pytest-asyncio` mode is `auto` per `pyproject.toml`)

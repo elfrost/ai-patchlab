@@ -68,6 +68,10 @@ The v0.1 foundation includes:
 - AI security review disabled by default, with explicit opt-in for a local
   command provider
 
+Semgrep, Gitleaks, Trivy, and pip-audit each have a five-minute subprocess
+limit. If a tool times out, the remaining tools run and the reports flag the
+scan as incomplete.
+
 Each scanner returns findings normalized to:
 
 - `id`
