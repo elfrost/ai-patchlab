@@ -150,7 +150,7 @@ def test_semgrep_runner_uses_json_report_command(tmp_path: Path, monkeypatch) ->
         return SimpleNamespace(returncode=0, stdout="", stderr="")
 
     monkeypatch.setattr(semgrep_runner, "find_semgrep_executable", lambda: executable)
-    monkeypatch.setattr(semgrep_runner.subprocess, "run", fake_run)
+    monkeypatch.setattr(semgrep_runner, "run_scanner_process", fake_run)
 
     result = run_semgrep(repo_path=repo_path, raw_report_path=raw_report_path)
 
@@ -167,11 +167,7 @@ def test_semgrep_runner_uses_json_report_command(tmp_path: Path, monkeypatch) ->
         str(repo_path),
     ]
     expected_kwargs = {
-        "capture_output": True,
-        "text": True,
-        "encoding": "utf-8",
-        "errors": "replace",
-        "check": False,
+        "timeout": semgrep_runner.DEFAULT_TIMEOUT_SECONDS,
         "env": captured["kwargs"]["env"],
     }
     assert captured["kwargs"] == expected_kwargs
@@ -209,7 +205,7 @@ def test_semgrep_env_forces_utf8_io(tmp_path: Path, monkeypatch) -> None:
     monkeypatch.setattr(
         semgrep_runner, "find_semgrep_executable", lambda: "C:\\Python313\\Scripts\\semgrep.exe"
     )
-    monkeypatch.setattr(semgrep_runner.subprocess, "run", fake_run)
+    monkeypatch.setattr(semgrep_runner, "run_scanner_process", fake_run)
 
     run_semgrep(repo_path=repo_path, raw_report_path=raw_report_path)
 

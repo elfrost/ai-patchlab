@@ -68,6 +68,12 @@ The v0.1 foundation includes:
 - AI security review disabled by default, with explicit opt-in for a local
   command provider
 
+Semgrep, Gitleaks, Trivy, and pip-audit each have a five-minute subprocess
+limit. If a tool times out, the remaining tools run and the reports flag the
+scan as incomplete. Semgrep, Gitleaks, and Trivy terminate their process group
+on POSIX and their Job Object on Windows. The Windows launcher uses pywin32,
+installed with the project dependencies.
+
 Each scanner returns findings normalized to:
 
 - `id`

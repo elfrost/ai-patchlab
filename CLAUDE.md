@@ -96,7 +96,7 @@ This project can optionally include a parallel Codex/OpenAI runtime via `AGENTS.
 - Files max 300 lines — split if bigger (note: `scanner/remediation/patch_suggestions.py` is ~280 lines and approaching the limit)
 - Variable/function names in English
 - Comments OK in French
-- Use `async/await` for all I/O when async is appropriate (the scanner core is synchronous on purpose because it shells out via `subprocess.run`; `src/main.py` and DB code use async)
+- Use `async/await` for all I/O when async is appropriate (the scanner core is synchronous on purpose because it waits for scanner subprocesses; `src/main.py` and DB code use async)
 - Logging with `loguru` — never use print() in production code (note: `scanner/run_scan.py` uses `print()` only to emit CLI report paths; this is intentional for the local CLI surface)
 - Config via `.env` files / `AI_PATCHLAB_*` env vars — never hardcode secrets (see `examples/config_pattern.py` and `scanner/config.py`)
 - Use `pathlib.Path` for file paths
@@ -120,7 +120,7 @@ This project can optionally include a parallel Codex/OpenAI runtime via `AGENTS.
 - Each scanner in `scanner/scanners/` exposes one `scan_<name>(repo_path: Path, reports_dir: Path) -> list[Finding]` function and is registered in `scanner/scanners/__init__.py:SCANNERS`
 - Scanners must never raise on a missing or failing external tool — emit a normalized `info` finding instead so the report still completes
 - Each adapter pipes its findings through `apply_patch_suggestions(enrich_findings(...))` before returning
-- Each external tool runner lives in `scanner/tools/<tool>_runner.py`, returns a frozen `*Result` dataclass, writes the raw JSON to `reports/raw/<tool>.json`, and uses `subprocess.run(..., shell=False, check=False)` with captured stdout/stderr
+- Each external tool runner lives in `scanner/tools/<tool>_runner.py`, returns a frozen `*Result` dataclass, writes the raw JSON to `reports/raw/<tool>.json`, and executes an explicit argument list with `shell=False` and captures stdout/stderr
 - New scanners must follow the same registry + runner split — do not call subprocesses directly from `scanner/scanners/*`
 - Any finding built with `confidence_for_meta_finding(...)` must also set `is_meta=True` so `--min-severity` cannot drop it
 - Every suppression step in `run_scan` records what it removed via `summarize_removed(before, after, reason_code)` — a narrower report must never shrink its own numbers silently (ADR-016)
@@ -264,6 +264,7 @@ $env:AI_PATCHLAB_AI_REVIEW_COMMAND  = "C:\tools\ai-review-wrapper.cmd"
 - NEVER silently suppress errors
 - Use custom exception classes for domain-specific errors
 - Scanner runners catch `OSError` and `subprocess.TimeoutExpired`, write a safe empty raw JSON, and return a structured `*Result` instead of propagating
+- Semgrep, Gitleaks, Trivy, and pip-audit default to 300 seconds per subprocess. A timeout returns code 124 and produces a scan error in coverage. Semgrep, Gitleaks, and Trivy run in a kill-on-close Job Object on Windows (pywin32) or a dedicated process group on POSIX.
 
 ## Testing
 - pytest for all tests (`pytest-asyncio` mode is `auto`, see `pyproject.toml`)

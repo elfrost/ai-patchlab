@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 
 from scanner.confidence import (
@@ -71,7 +71,11 @@ def scan_trivy(repo_path: Path, reports_dir: Path) -> list[Finding]:
                 id="trivy-scan-error",
                 tool="trivy",
                 severity="info",
-                title="Trivy scan did not complete successfully",
+                title=(
+                    "Trivy scan timed out"
+                    if result.returncode == 124
+                    else "Trivy scan did not complete successfully"
+                ),
                 description=_format_scan_error(result.stderr or result.stdout),
                 file=str(repo_path),
                 line=None,
@@ -174,6 +178,7 @@ def _map_misconfigurations(result: dict[str, Any]) -> list[Finding]:
         return []
 
     target = _get_string(result, "Target", default="")
+    scan_type = _get_string(result, "Type", default="").lower()
     findings: list[Finding] = []
     for record in misconfigurations:
         if not isinstance(record, dict):
@@ -199,7 +204,7 @@ def _map_misconfigurations(result: dict[str, Any]) -> list[Finding]:
                 severity=_map_severity(_get_string(record, "Severity", default="UNKNOWN")),
                 title=title,
                 description=description,
-                file=_misconfiguration_file(cause_metadata, target),
+                file=_misconfiguration_file(cause_metadata, target, scan_type),
                 line=line,
                 recommendation=_misconfiguration_recommendation(record),
                 confidence=confidence_for_trivy_misconfiguration(),
@@ -244,8 +249,15 @@ def _misconfiguration_recommendation(record: dict[str, Any]) -> str:
     return "Review the IaC, Dockerfile, or configuration file and apply the Trivy policy guidance."
 
 
-def _misconfiguration_file(cause_metadata: dict[str, Any], target: str) -> str:
+def _misconfiguration_file(cause_metadata: dict[str, Any], target: str, scan_type: str) -> str:
     """Choose the most useful file path for a Trivy misconfiguration."""
+    # Terraform and Terraform plan reports put addresses such as
+    # module.network.aws_subnet.private[0] in Resource.
+    if target and (
+        scan_type.startswith("terraform") or target.lower().endswith((".tf", ".tf.json"))
+    ):
+        return target
+
     resource = _get_string(cause_metadata, "Resource", default="")
     if _is_path_like_resource(resource):
         return resource
@@ -256,11 +268,18 @@ def _is_path_like_resource(resource: str) -> bool:
     """Return whether a Trivy resource value appears to be a file path."""
     if not resource or resource in {"-", "unknown"}:
         return False
+    path = PureWindowsPath(resource)
+    name = path.name.lower()
+    # CloudFormation can append a line range to a path, such as stack.yaml:8-10.
+    if ":" in resource[len(path.drive) :]:
+        return False
     return (
         "/" in resource
         or "\\" in resource
-        or resource in {"Dockerfile", "Containerfile"}
-        or Path(resource).suffix != ""
+        or name in {"dockerfile", "containerfile"}
+        or name.startswith(("dockerfile.", "containerfile."))
+        or path.suffix.lower()
+        in {".containerfile", ".dockerfile", ".json", ".template", ".tpl", ".yaml", ".yml"}
     )
 
 

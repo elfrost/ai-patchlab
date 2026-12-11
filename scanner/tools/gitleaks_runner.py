@@ -7,6 +7,10 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
+from scanner.tools.process_tree import run_scanner_process
+
+DEFAULT_TIMEOUT_SECONDS = 300
+
 WINGET_GITLEAKS_PATH = (
     Path.home()
     / "AppData"
@@ -35,8 +39,17 @@ class GitleaksResult:
         return self.installed and self.returncode is not None
 
 
-def run_gitleaks(repo_path: Path, raw_report_path: Path) -> GitleaksResult:
-    """Run Gitleaks against a local repository and write its JSON report."""
+def run_gitleaks(
+    repo_path: Path, raw_report_path: Path, timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS
+) -> GitleaksResult:
+    """Run Gitleaks and write its JSON report.
+
+    Args:
+        repo_path: Repository to scan.
+        raw_report_path: Where to write the raw JSON report.
+        timeout_seconds: Subprocess time limit. On expiry, write an empty report
+            and return code 124 so the adapter can report incomplete coverage.
+    """
     executable = find_gitleaks_executable()
     if executable is None:
         return GitleaksResult(installed=False, raw_report_path=raw_report_path)
@@ -54,13 +67,17 @@ def run_gitleaks(repo_path: Path, raw_report_path: Path) -> GitleaksResult:
         "--no-git",
     ]
     try:
-        completed = subprocess.run(
+        completed = run_scanner_process(
             command,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            check=False,
+            timeout=timeout_seconds,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raw_report_path.write_text("[]", encoding="utf-8")
+        return GitleaksResult(
+            installed=True,
+            raw_report_path=raw_report_path,
+            returncode=124,
+            stderr=f"Gitleaks timed out after {exc.timeout} seconds.",
         )
     except OSError as exc:
         raw_report_path.write_text("[]", encoding="utf-8")

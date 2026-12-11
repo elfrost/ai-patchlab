@@ -63,7 +63,11 @@ def scan_semgrep(repo_path: Path, reports_dir: Path) -> list[Finding]:
                 id="semgrep-scan-error",
                 tool="semgrep",
                 severity="info",
-                title="Semgrep scan did not complete successfully",
+                title=(
+                    "Semgrep scan timed out"
+                    if result.returncode == 124
+                    else "Semgrep scan did not complete successfully"
+                ),
                 description=_format_scan_error(
                     result.stderr
                     or result.stdout

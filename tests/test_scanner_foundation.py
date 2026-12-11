@@ -1,7 +1,10 @@
 """Tests for the initial scanner foundation."""
 
 import json
+import subprocess
 from pathlib import Path
+
+import pytest
 
 from scanner.models import FINDING_FIELDS, SEVERITIES
 from scanner.run_scan import main, run_scan
@@ -94,3 +97,75 @@ def test_cli_returns_error_for_missing_repo(tmp_path: Path) -> None:
     exit_code = main(["--repo", str(missing_repo), "--reports-dir", str(tmp_path / "reports")])
 
     assert exit_code == 2
+
+
+@pytest.mark.parametrize(
+    ("timed_out_tool", "tool_title"),
+    [("semgrep", "Semgrep"), ("gitleaks", "Gitleaks"), ("trivy", "Trivy")],
+)
+def test_scan_reports_timeout_and_continues(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    timed_out_tool: str,
+    tool_title: str,
+) -> None:
+    repo_path = tmp_path / "repo"
+    repo_path.mkdir()
+    (repo_path / "requirements.txt").write_text("sample-package==1.0\n", encoding="utf-8")
+    reports_dir = tmp_path / "reports"
+    empty_reports = {"semgrep": {"results": []}, "gitleaks": [], "trivy": {"Results": []}}
+    monkeypatch.setenv("AI_PATCHLAB_AI_REVIEW_ENABLED", "false")
+    for tool in empty_reports:
+        monkeypatch.setattr(
+            f"scanner.tools.{tool}_runner.find_{tool}_executable", lambda tool=tool: tool
+        )
+    monkeypatch.setattr(
+        "scanner.tools.pip_audit_runner.find_pip_audit_command", lambda: ["pip-audit"]
+    )
+
+    tools_run: list[str] = []
+
+    def fake_run(
+        command: list[str], *, timeout: int, **kwargs: object
+    ) -> subprocess.CompletedProcess[str]:
+        tool = command[0]
+        tools_run.append(tool)
+        output_flag = "--report-path" if tool == "gitleaks" else "--output"
+        raw_path = Path(command[command.index(output_flag) + 1])
+        if tool == timed_out_tool:
+            raw_path.write_text('{"incomplete":', encoding="utf-8")
+            raise subprocess.TimeoutExpired(command, timeout)
+        raw_path.write_text(json.dumps(empty_reports.get(tool, [])), encoding="utf-8")
+        return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
+
+    for tool in empty_reports:
+        monkeypatch.setattr(f"scanner.tools.{tool}_runner.run_scanner_process", fake_run)
+    monkeypatch.setattr(subprocess, "run", fake_run)
+
+    report_paths = run_scan(repo_path, reports_dir, min_severity="medium")
+
+    assert tools_run == ["semgrep", "gitleaks", "trivy", "pip-audit"]
+    raw_path = reports_dir / "raw" / f"{timed_out_tool}.json"
+    assert json.loads(raw_path.read_text(encoding="utf-8")) == empty_reports[timed_out_tool]
+
+    report = json.loads(report_paths["json"].read_text(encoding="utf-8"))
+    coverage = json.loads(report_paths["coverage"].read_text(encoding="utf-8"))
+    assert report["coverage"] == {key: coverage[key] for key in report["coverage"]}
+    assert coverage["complete"] is False
+    assert coverage["incomplete_tool_count"] == 1
+    row = next(row for row in coverage["tools"] if row["tool"] == timed_out_tool)
+    finding_id = f"{timed_out_tool}-scan-error"
+    title = f"{tool_title} scan timed out"
+    assert row == {
+        "tool": timed_out_tool,
+        "status": "error",
+        "detail": title,
+        "meta_finding_ids": [finding_id],
+    }
+    infos = report["findings_by_severity"]["info"]
+    finding = next(finding for finding in infos if finding["id"] == finding_id)
+    assert "timed out after 300 seconds" in finding["description"]
+
+    markdown = report_paths["markdown"].read_text(encoding="utf-8")
+    assert "**Incomplete scan.**" in markdown
+    assert f"| `{timed_out_tool}` | `error` | {title} |" in markdown
