@@ -34,7 +34,7 @@ The headline this time: **25 of 26 high-severity findings come from a single sou
 **Tool:** Gitleaks (named rule `aws-access-token`, high confidence)
 **Verdict:** **Real-format AWS access key IDs — but not a credential leak.**
 
-The cassettes contain replayed HTTP requests to AWS Bedrock with an `Authorization: AWS4-HMAC-SHA256 Credential=AKIAQEMAC2MSQDTITCKK/...` header. That `AKIA…` value is an AWS **access key ID** — the public identifier portion of an AWS Sigv4 signature. The corresponding **secret access key** does not appear in the cassette, and the captured `Signature=...` value is only valid for that specific already-replayed request.
+The cassettes contain replayed HTTP requests to AWS Bedrock with an `Authorization: AWS4-HMAC-SHA256 Credential=<redacted>/...` header. The redacted value is an AWS **access key ID** — the public identifier portion of an AWS Sigv4 signature. The corresponding **secret access key** does not appear in the cassette, and the captured `Signature=...` value is only valid for that specific already-replayed request.
 
 So the finding is real (it is in fact an AWS access key ID, and the format is real, not a placeholder), but the realistic impact is metadata exposure (which key was used to call which Bedrock model when) rather than credential compromise. Best practice is still to anonymize these via VCR's `filter_headers` / `before_record_request` before committing.
 
