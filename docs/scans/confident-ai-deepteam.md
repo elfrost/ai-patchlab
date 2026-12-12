@@ -32,12 +32,12 @@ Both hits are hardcoded public credentials for the project's opt-in telemetry la
 
 ```python
 # deepteam/telemetry.py:82
-NEW_RELIC_LICENSE_KEY = "1711c684db8a30361a7edb0d0398772cFFFFNRAL"
+NEW_RELIC_LICENSE_KEY = "<redacted>"
 NEW_RELIC_OTLP_ENDPOINT = "https://otlp.nr-data.net:4317"
 
 # deepteam/telemetry.py:102
 posthog = Posthog(
-    project_api_key="phc_IXvGRcscJJoIb049PtjIZ65JnXQguOUZ5B5MncunFdB",
+    project_api_key="<redacted>",
     host="https://us.i.posthog.com",
 )
 ```
