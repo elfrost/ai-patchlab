@@ -74,9 +74,9 @@ The pinned React Router carries six advisories: stored XSS (unescaped `Location`
 ```yaml
 postgresql:
   auth:
-    password: clawith123456   # values.yaml
+    password: <redacted>   # values.yaml
     # ...
-    password: "clawith123456"  # QUICKSTART: "Strongly recommended to change to a strong password!"
+    password: "<redacted>"  # QUICKSTART: "Strongly recommended to change to a strong password!"
 ```
 
 The QUICKSTART even tells the operator to change it — which is exactly the failure mode: a default that ships in the chart and the docs becomes the value a non-trivial fraction of installs run in production, unchanged. Same anti-pattern as the [ReMe Neo4j `password="neo4j"` default](agentscope-ai-reme.html). The defensible shape is to leave the chart's password empty and *fail* the install if it isn't set (Helm `required`), or to generate a random password into a Secret on first install. The two QUICKSTART hits are doc copies of the same value.
