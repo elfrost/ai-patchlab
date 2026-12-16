@@ -275,6 +275,10 @@ $env:AI_PATCHLAB_AI_REVIEW_COMMAND  = "C:\tools\ai-review-wrapper.cmd"
 - Markers available: `@pytest.mark.slow`, `@pytest.mark.integration`
 - Each scanner adapter has a dedicated test module under `tests/test_<scanner>.py`
 
+## Privacy
+- Keep personal email addresses and absolute home paths out of files and commit metadata. Check staged changes before committing, outgoing commits before pushing, and the full history before making a repository public.
+- For private, local, or analysis-only requests, keep results in private chat and gitignored `reports/`. Do not create posts, issues, or pull requests. If permission to publish is unclear, ask the user first.
+
 ## Git Workflow
 - Create a branch for each feature
 - Descriptive commit messages in English

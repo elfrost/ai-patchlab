@@ -225,6 +225,11 @@ export AI_PATCHLAB_AI_REVIEW_COMMAND=/path/to/ai-review-wrapper
 - Available markers: `slow`, `integration`
 - Each scanner adapter has a dedicated `tests/test_<scanner>.py` module
 
+## Privacy
+- Keep personal email addresses and absolute home paths out of files and commit metadata. Check staged changes before committing, outgoing commits before pushing, and the full history before making a repository public.
+- For private, local, or analysis-only requests, keep results in private chat and gitignored `reports/`. Do not create posts, issues, or pull requests. If permission to publish is unclear, ask the user first.
+- If `CLAUDE.local.md` exists, check it for work the user has designated private.
+
 ## Git Workflow
 - Create a branch per feature
 - Use descriptive English commit messages
