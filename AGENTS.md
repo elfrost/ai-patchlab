@@ -228,6 +228,7 @@ export AI_PATCHLAB_AI_REVIEW_COMMAND=/path/to/ai-review-wrapper
 ## Privacy
 - Keep personal email addresses and absolute home paths out of files and commit metadata. Check staged changes before committing, outgoing commits before pushing, and the full history before making a repository public.
 - For private, local, or analysis-only requests, keep results in private chat and gitignored `reports/`. Do not create posts, issues, or pull requests. If permission to publish is unclear, ask the user first.
+- Before creating a local override such as `CLAUDE.local.md`, verify that Git ignores it. Never stage or commit local overrides.
 - If `CLAUDE.local.md` exists, check it for work the user has designated private.
 
 ## Git Workflow
